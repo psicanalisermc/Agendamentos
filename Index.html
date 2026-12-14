@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento de Consulta</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    p.sub { margin: 0 0 20px; color: #6b7280; font-size: 0.92rem; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #10b981;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Agendar Consulta</h1>
+    <p class="sub">Preencha os dados abaixo para solicitar seu horário.</p>
+
+    <form id="form-agendamento">
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" type="text" required placeholder="Seu nome completo" />
+
+      <label for="telefone">Telefone / WhatsApp</label>
+      <input id="telefone" name="telefone" type="tel" required placeholder="(41) 99999-9999" />
+
+      <label for="data_hora">Data e horário desejado</label>
+      <input id="data_hora" name="data_hora" type="datetime-local" required />
+
+      <label for="observacoes">Observações (opcional)</label>
+      <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex.: primeira consulta, retorno, convênio..."></textarea>
+
+      <button id="btn-enviar" type="submit">Confirmar agendamento</button>
+    </form>
+
+    <div id="status-msg" class="msg"></div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://bbznehowmfekelobhpxd.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_LL74IfETrX5Ns8EbhQvxnw_IB4cyJJg';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById('form-agendamento');
+    const btn = document
